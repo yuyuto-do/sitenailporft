@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nail Designer | Portfólio e Agendamento</title>
+    <meta name="description" content="Conheça o portfólio de nail design com alongamento, esmaltação em gel e nail art personalizada. Agende seu horário pelo WhatsApp.">
+    
+    <!-- Google Fonts: Playfair Display (Serif) e Montserrat (Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons para ícones elegantes e minimalistas -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nude: {
+                            DEFAULT: '#F3E5D8', // Baseado no seu #FFD39B, mas levemente mais suave/off-white para fundos
+                            light: '#FAF5F0'    
+                        },
+                        offwhite: '#FFFFFF',    
+                        wine: {
+                            DEFAULT: '#B58A83', // Baseado no seu #BC8F8F (Rosé elegante para CTAs e destaques)
+                            dark: '#7A5351',    // Baseado no seu #8B6969 (Vinho/Rosé profundo para hovers)
+                            light: '#D6B5B1'    
+                        },
+                        gold: '#C8A97E',        // Baseado no seu #D2B48C (Dourado/Areia)
+                        dark: '#3D2C2A',        // Marrom Escuro Quente (Substitui o preto genérico para dar luxo aos textos e seção escura)
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(44, 30, 22, 0.08)',
+                        'gold': '0 4px 20px -2px rgba(212, 175, 55, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom CSS para toques editoriais */
+        body { background-color: #FAF5F0; color: #3D2C2A; }
+        
+        .editorial-image-hover {
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .editorial-image-container:hover .editorial-image-hover {
+            transform: scale(1.05);
+        }
+
+        /* Oculta scrollbar mantendo a funcionalidade */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Animação suave de fade in */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            animation: marquee 25s linear infinite;
+        }
+        
+        .delay-100 { animation-delay: 100ms; opacity: 0; }
+        .delay-200 { animation-delay: 200ms; opacity: 0; }
+        .delay-300 { animation-delay: 300ms; opacity: 0; }
+    </style>
+</head>
+<body class="font-sans antialiased text-dark">
+
+    <!-- Header / Navbar -->
+    <header class="fixed w-full top-0 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="font-serif text-2xl font-semibold tracking-wide text-dark flex items-center gap-2">
+                <i class="ph-light ph-sparkle text-gold text-xl"></i>
+                Studio Nail
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex gap-8 items-center text-sm font-medium uppercase tracking-widest text-dark/80">
+                <a href="#sobre" class="hover:text-wine transition-colors">Sobre</a>
+                <a href="#servicos" class="hover:text-wine transition-colors">Serviços</a>
+                <a href="#galeria" class="hover:text-wine transition-colors">Galeria</a>
+                <a href="#depoimentos" class="hover:text-wine transition-colors">Avaliações</a>
+            </nav>
+
+            <!-- Desktop CTA -->
+            <a href="#" onclick="openModal(event)" 
+               class="hidden md:inline-flex bg-wine text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-wine-dark transition-all shadow-md hover:shadow-lg items-center gap-2">
+               Agendar Horário
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-dark p-2 focus:outline-none">
+                <i class="ph ph-list text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-offwhite shadow-lg border-t border-nude/50 flex-col items-center py-6 gap-6 md:hidden">
+            <a href="#sobre" class="text-dark font-medium uppercase tracking-widest text-sm mobile-link">Sobre</a>
+            <a href="#servicos" class="text-dark font-medium uppercase tracking-widest text-sm mobile-link">Serviços</a>
+            <a href="#galeria" class="text-dark font-medium uppercase tracking-widest text-sm mobile-link">Galeria</a>
+            <a href="#depoimentos" class="text-dark font-medium uppercase tracking-widest text-sm mobile-link">Avaliações</a>
+            <a href="#" onclick="openModal(event)" class="bg-wine text-white px-8 py-3 rounded-full text-sm font-medium mt-2 mobile-link">
+                Agendar Horário
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-nude overflow-hidden" id="inicio">
+        <!-- Decorational elements minimalistas -->
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-nude-light mix-blend-multiply opacity-50 skew-x-12 transform origin-top-right"></div>
+
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center relative z-10">
+            <!-- Texto -->
+            <div class="lg:col-span-7 max-w-2xl mx-auto lg:mx-0 text-center lg:text-left">
+                <p class="text-wine font-semibold tracking-[0.3em] text-xs uppercase mb-6 animate-fade-in flex items-center justify-center lg:justify-start gap-3">
+                    <span class="w-8 h-[1px] bg-wine"></span> Studio Nail Design
+                </p>
+                <h1 class="font-serif text-6xl lg:text-7xl xl:text-8xl text-dark leading-[1.05] mb-8 animate-fade-in delay-100">
+                    A arte de <br>
+                    <span class="italic text-wine font-light">expressar-se</span><br>
+                    nos detalhes.
+                </h1>
+                <p class="text-dark/70 text-lg leading-relaxed mb-10 animate-fade-in delay-200 font-light max-w-lg">
+                    Um estúdio dedicado à beleza, cuidado e design autoral. Elevando a experiência de fazer as unhas a um novo padrão de sofisticação.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6 animate-fade-in delay-300">
+                    <a href="#" onclick="openModal(event)" 
+                       class="w-full sm:w-auto bg-dark text-white px-10 py-4 rounded-full text-sm font-medium hover:bg-wine transition-all shadow-xl flex items-center justify-center gap-3 group uppercase tracking-widest">
+                        Agendar horário
+                        <i class="ph-bold ph-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                    <a href="#galeria" class="text-dark uppercase tracking-widest text-sm font-medium hover:text-wine transition-colors border-b border-dark hover:border-wine pb-1">
+                        Ver galeria
+                    </a>
+                </div>
+            </div>
+
+            <!-- Imagem Editorial (Formato Pílula/Arco) -->
+            <div class="lg:col-span-5 relative animate-fade-in delay-200 mt-10 lg:mt-0 flex justify-center lg:justify-end">
+                <div class="relative w-[85%] max-w-[400px] aspect-[3/4] rounded-t-full rounded-b-full overflow-hidden shadow-2xl border-4 border-white/50">
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&q=80&w=1000" alt="Nail Art Elegante" 
+                         class="w-full h-full object-cover">
+                </div>
+                <!-- Badge circular minimalista -->
+                <div class="absolute -bottom-6 -left-6 md:bottom-10 md:-left-10 w-32 h-32 bg-white rounded-full flex flex-col items-center justify-center shadow-xl border border-nude animate-fade-in delay-300">
+                    <i class="ph-light ph-sparkle text-3xl text-gold mb-1"></i>
+                    <p class="font-sans text-[10px] uppercase tracking-widest text-dark font-medium text-center leading-tight">Design<br>Autoral</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ticker / Marquee Section -->
+    <div class="bg-wine text-nude py-4 overflow-hidden flex whitespace-nowrap border-y border-wine-light">
+        <div class="flex animate-marquee items-center text-sm font-medium tracking-[0.2em] uppercase">
+            <span class="mx-8">Nail Art</span> <i class="ph-fill ph-star-four text-gold text-xs"></i>
+            <span class="mx-8">Biossegurança</span> <i class="ph-fill ph-star-four text-gold text-xs"></i>
+            <span class="mx-8">Alongamento em Gel</span> <i class="ph-fill ph-star-four text-gold text-xs"></i>
+            <span class="mx-8">Esmaltação Duradoura</span> <i class="ph-fill ph-star-four text-gold text-xs"></i>
+            <span class="mx-8">Spa das Mãos</span> <i class="ph-fill ph-star-four text-gold text-xs"></i>
+            <span class="mx-8">Acabamento Impecável</span> <i class="ph-fill ph-star-four text-gold text-xs"></i>
+        </div>
+        <div class="flex animate-marquee items-center text-sm font-medium tracking-[0.2em] uppercase" aria-hidden="true">
+            <span class="mx-8">Nail Art</span> <i class="ph-fill ph-star-four text-gold text-xs"></i>
+            <span class="mx-8">Biossegurança</span> <i class="ph-fill ph-star-four text-gold text-xs"></i>
+            <span class="mx-8">Alongamento em Gel</span> <i class="ph-fill ph-star-four text-gold text-xs"></i>
+            <span class="mx-8">Esmaltação Duradoura</span> <i class="ph-fill ph-star-four text-gold text-xs"></i>
+            <span class="mx-8">Spa das Mãos</span> <i class="ph-fill ph-star-four text-gold text-xs"></i>
+            <span class="mx-8">Acabamento Impecável</span> <i class="ph-fill ph-star-four text-gold text-xs"></i>
+        </div>
+    </div>
+
+    <!-- Sobre Section (Dark Mode Premium) -->
+    <section class="py-24 bg-dark text-nude" id="sobre">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-16 items-center">
+            <div class="md:col-span-5 order-2 md:order-1 relative editorial-image-container rounded-t-full rounded-b-xl overflow-hidden shadow-2xl group mx-auto w-full max-w-sm">
+                <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&q=80&w=800" alt="Profissional Nail Designer trabalhando" 
+                     class="w-full aspect-[3/4] object-cover editorial-image-hover opacity-90">
+                <div class="absolute inset-0 bg-dark/20 mix-blend-overlay"></div>
+            </div>
+
+            <div class="md:col-span-7 order-1 md:order-2">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="h-[1px] w-12 bg-gold"></div>
+                    <p class="text-gold uppercase tracking-widest text-sm font-medium">A Essência</p>
+                </div>
+                <h2 class="font-serif text-5xl lg:text-6xl text-offwhite mb-8 leading-tight">
+                    Unhas criadas como <span class="italic text-gold font-light">joias</span> exclusivas.
+                </h2>
+                <div class="space-y-6 text-nude/70 text-lg font-light leading-relaxed mb-12">
+                    <p class="text-nude/90">
+                        Sou especialista em nail design de alto padrão. Para mim, as unhas são uma extensão da sua identidade e merecem ser tratadas com o máximo de cuidado, técnica e visão artística.
+                    </p>
+                    <p class="text-nude/90">
+                        Mais do que esmalte, ofereço uma experiência. Um momento de pausa no seu dia em um estúdio acolhedor, onde biossegurança e criatividade caminham juntas para entregar um acabamento que você vai amar exibir.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8 mb-10 pt-8 border-t border-white/20">
+                    <div>
+                        <p class="font-serif text-4xl text-offwhite mb-2 italic">05+</p>
+                        <p class="text-xs text-gold uppercase tracking-widest">Anos de<br>Experiência</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-4xl text-offwhite mb-2 italic">2k</p>
+                        <p class="text-xs text-gold uppercase tracking-widest">Clientes<br>Atendidas</p>
+                    </div>
+                    <div class="hidden md:block flex items-center justify-center">
+                        <!-- Assinatura em SVG nativo (Nunca quebra) -->
+                        <svg viewBox="0 0 300 100" class="h-12 w-auto opacity-70 fill-current text-gold" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M40.4,63.2c1.7-4.2,4.8-10.7,8.6-17.1c3.5-5.9,7.3-11.8,10.6-15.5c4-4.5,7.7-7.2,10.7-7.2c2.6,0,4.2,2,4.2,5.2 c0,3.3-2,7.5-5.5,11.7c-3.1,3.8-7.5,7.2-12.8,9.7c-5.1,2.5-10.7,3.9-15.4,3.9c-4.4,0-7.3-1.6-7.3-4.1c0-1.2,0.6-2.5,1.7-3.6 c1.1-1.1,2.5-1.7,4.1-1.7c1.6,0,3.2,0.7,4.3,2c1.1,1.3,1.6,2.9,1.6,4.7c0,1.4-0.4,2.7-1.1,3.7c3.4-0.7,7.1-2.4,11.2-4.9 c4.1-2.5,8-5.7,11.2-9.4c3.2-3.7,5.5-7.7,5.5-11.3c0-1.8-0.8-2.9-2.2-2.9c-1.3,0-3.3,1.4-5.8,4.3c-2.4,2.8-5.3,7-8.1,12.3 c-3.2,6-5.9,12-7.8,17.4c-1.7,4.8-2.8,8.8-2.8,11.4c0,3.1,1,5.2,2.8,5.2c1.7,0,4.2-1.8,7.3-5.2c2.9-3.3,6.3-8.2,9.8-14.4 c3.4-6.1,6.5-12.8,8.8-19.4c2.2-6.3,3.3-11.9,3.3-16.1c0-2.8-0.9-4.5-2.5-4.5c-1.5,0-3.5,1.3-5.7,3.7c-2.2,2.4-4.6,6.1-6.9,10.6 c-2.3,4.6-4.2,9.7-5.5,15c-1.2,5.1-1.8,9.8-1.8,13.6c0,4.5,1.1,7.6,3.1,7.6c2.1,0,5-2.2,8.6-6.3c3.4-4,7.4-9.8,11.4-17 c3.9-7,7.5-14.5,10.2-21.7c2.7-7,4-13.1,4-17.6c0-2.3-0.7-3.7-1.9-3.7c-1.3,0-3,1.1-4.9,3.2c-1.9,2.1-3.9,5.2-5.9,9.2 c-1.9,4-3.5,8.5-4.6,13.2c-1.1,4.6-1.6,8.8-1.6,12.3c0,4,1,6.7,2.8,6.7c1.8,0,4.3-1.9,7.4-5.5c2.9-3.4,6.4-8.4,10.1-14.7 c3.5-6.1,6.6-13.1,9.1-19.9c2.3-6.6,3.5-12.4,3.5-16.7c0-2-0.6-3.2-1.7-3.2c-1,0-2.4,0.9-3.9,2.5c-1.5,1.7-3.1,4.4-4.7,7.7 c-1.6,3.4-3,7.4-4,11.6c-0.9,4.1-1.4,7.9-1.4,11.1c0,3.5,0.9,5.8,2.5,5.8c1.6,0,3.9-1.7,6.6-4.9c2.7-3.1,5.8-7.7,9.1-13.4 c3.2-5.6,6.2-11.9,8.5-18.1c2.2-6.1,3.4-11.4,3.4-15.3c0-1.8-0.5-2.9-1.5-2.9c-0.9,0-2.2,0.8-3.5,2.3c-1.3,1.5-2.8,3.9-4.2,6.9 c-1.4,3-2.6,6.6-3.6,10.4c-0.9,3.7-1.3,7.2-1.3,10c0,3.1,0.8,5.1,2.2,5.1c1.5,0,3.6-1.6,6.1-4.6c2.4-2.9,5.2-7.1,8-12.3 c2.8-5.1,5.4-10.9,7.4-16.5c1.9-5.4,2.9-10.1,2.9-13.6c0-1.5-0.4-2.4-1.2-2.4c-0.8,0-1.9,0.7-3,2c-1.1,1.3-2.3,3.3-3.5,5.8 c-1.1,2.5-2.2,5.6-3,9c-0.7,3.3-1.1,6.4-1.1,8.9c0,2.7,0.7,4.5,2,4.5c1.2,0,3.1-1.4,5.3-4c2.1-2.5,4.6-6.2,7.1-10.7 c2.4-4.4,4.7-9.4,6.4-14.3c1.6-4.7,2.5-8.8,2.5-11.8c0-1.3-0.3-2-1-2c-0.7,0-1.6,0.6-2.5,1.7c-0.9,1.1-1.9,2.8-2.9,4.9 c-0.9,2.1-1.8,4.7-2.4,7.6c-0.6,2.8-0.9,5.4-0.9,7.6c0,2.3,0.6,3.8,1.7,3.8c1,0,2.6-1.2,4.5-3.4c1.8-2.1,4-5.2,6-9.1 c2-3.8,3.9-8.1,5.3-12.2c1.4-4.1,2.1-7.6,2.1-10.2c0-1.1-0.3-1.7-0.8-1.7c-0.5,0-1.3,0.5-2,1.4c-0.8,0.9-1.6,2.3-2.4,4 c-0.8,1.7-1.4,3.9-1.9,6.2c-0.5,2.3-0.7,4.6-0.7,6.4c0,1.9,0.5,3.2,1.4,3.2c0.9,0,2.1-1,3.7-2.8c1.5-1.8,3.3-4.4,5-7.6 c1.6-3.1,3.1-6.7,4.3-10c1.1-3.3,1.7-6.2,1.7-8.3c0-0.9-0.2-1.4-0.6-1.4c-0.4,0-1,0.4-1.6,1c-0.6,0.7-1.3,1.8-1.9,3.2 c-0.6,1.4-1.1,3.2-1.5,5c-0.4,1.8-0.6,3.6-0.6,5.1c0,1.5,0.4,2.5,1.1,2.5c0.7,0,1.8-0.8,3.1-2.3c1.2-1.4,2.6-3.5,4-6 c1.3-2.4,2.5-5.3,3.4-7.8c0.8-2.5,1.3-4.7,1.3-6.3c0-0.7-0.2-1-0.5-1c-0.3,0-0.8,0.3-1.2,0.8c-0.5,0.5-1,1.3-1.5,2.3 c-0.4,1-0.8,2.3-1.1,3.7c-0.3,1.3-0.5,2.6-0.5,3.7c0,1,0.3,1.8,0.8,1.8c0.5,0,1.3-0.6,2.2-1.7c0.9-1.1,1.9-2.7,2.9-4.6 c1-1.8,1.8-4,2.5-5.9c0.6-1.9,0.9-3.5,0.9-4.7c0-0.4-0.1-0.7-0.3-0.7c-0.2,0-0.6,0.2-0.9,0.5"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços Section -->
+    <section class="py-24 bg-offwhite" id="servicos">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <p class="text-wine uppercase tracking-[0.2em] text-xs font-semibold mb-4">Menu de Serviços</p>
+                <h2 class="font-serif text-5xl text-dark mb-6">Tratamentos & Estética</h2>
+                <p class="text-dark/90 text-lg">Um cuidado sob medida para as necessidades das suas mãos.</p>
+            </div>
+
+            <!-- Lista de Serviços estilo Menu de SPA -->
+            <div class="flex flex-col gap-2">
+                
+                <!-- Serviço 1 -->
+                <a href="#" onclick="openModal(event, 'Nail Art Personalizada')" class="group border-b border-nude pb-6 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all hover:border-wine hover:pl-4">
+                    <div class="max-w-2xl">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="ph-light ph-paint-brush text-wine text-xl hidden md:block group-hover:scale-110 transition-transform"></i>
+                            <h3 class="font-serif text-2xl text-dark group-hover:text-wine transition-colors">Nail Art Personalizada</h3>
+                        </div>
+                        <p class="text-dark/90 text-sm md:text-base md:pl-8">Designs exclusivos, traços finos, texturas e aplicações feitas sob medida para expressar seu estilo.</p>
+                    </div>
+                    <div class="md:text-right shrink-0">
+                        <span class="text-xs font-medium uppercase tracking-widest text-dark border border-dark rounded-full px-4 py-1 group-hover:bg-wine group-hover:text-white group-hover:border-wine transition-all">Agendar</span>
+                    </div>
+                </a>
+
+                <!-- Serviço 2 -->
+                <a href="#" onclick="openModal(event, 'Alongamento em Gel')" class="group border-b border-nude pb-6 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all hover:border-wine hover:pl-4">
+                    <div class="max-w-2xl">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="ph-light ph-magic-wand text-wine text-xl hidden md:block group-hover:scale-110 transition-transform"></i>
+                            <h3 class="font-serif text-2xl text-dark group-hover:text-wine transition-colors">Alongamento em Gel</h3>
+                        </div>
+                        <p class="text-dark/90 text-sm md:text-base md:pl-8">Técnica premium para unhas longas, naturais e ultra resistentes, com curvatura e nivelamento perfeitos.</p>
+                    </div>
+                    <div class="md:text-right shrink-0">
+                        <span class="text-xs font-medium uppercase tracking-widest text-dark border border-dark rounded-full px-4 py-1 group-hover:bg-wine group-hover:text-white group-hover:border-wine transition-all">Agendar</span>
+                    </div>
+                </a>
+
+                <!-- Serviço 3 -->
+                <a href="#" onclick="openModal(event, 'Banho de Gel')" class="group border-b border-nude pb-6 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all hover:border-wine hover:pl-4">
+                    <div class="max-w-2xl">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="ph-light ph-drop text-wine text-xl hidden md:block group-hover:scale-110 transition-transform"></i>
+                            <h3 class="font-serif text-2xl text-dark group-hover:text-wine transition-colors">Banho de Gel</h3>
+                        </div>
+                        <p class="text-dark/90 text-sm md:text-base md:pl-8">Blindagem estrutural para suas unhas naturais não quebrarem, promovendo o crescimento saudável e a durabilidade do esmalte.</p>
+                    </div>
+                    <div class="md:text-right shrink-0">
+                        <span class="text-xs font-medium uppercase tracking-widest text-dark border border-dark rounded-full px-4 py-1 group-hover:bg-wine group-hover:text-white group-hover:border-wine transition-all">Agendar</span>
+                    </div>
+                </a>
+                
+                <!-- Serviço 4 -->
+                <a href="#" onclick="openModal(event, 'Esmaltação em Gel')" class="group border-b border-nude pb-6 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all hover:border-wine hover:pl-4">
+                    <div class="max-w-2xl">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="ph-light ph-sparkle text-wine text-xl hidden md:block group-hover:scale-110 transition-transform"></i>
+                            <h3 class="font-serif text-2xl text-dark group-hover:text-wine transition-colors">Esmaltação em Gel</h3>
+                        </div>
+                        <p class="text-dark/90 text-sm md:text-base md:pl-8">Acabamento com brilho de vidro que seca instantaneamente e permanece intacto por semanas sem descascar.</p>
+                    </div>
+                    <div class="md:text-right shrink-0">
+                        <span class="text-xs font-medium uppercase tracking-widest text-dark border border-dark rounded-full px-4 py-1 group-hover:bg-wine group-hover:text-white group-hover:border-wine transition-all">Agendar</span>
+                    </div>
+                </a>
+
+                <!-- Serviço 5 -->
+                <div class="bg-nude rounded-2xl p-8 mt-6 flex flex-col md:flex-row items-center justify-between gap-6 border border-gold/20">
+                    <div class="flex items-start gap-4">
+                        <i class="ph-light ph-flower-lotus text-4xl text-wine shrink-0 mt-1"></i>
+                        <div>
+                            <h3 class="font-serif text-2xl text-dark mb-2">Spa Completo das Mãos</h3>
+                            <p class="text-dark/90 text-sm">Adicione uma experiência luxuosa ao seu atendimento: esfoliação suave, hidratação profunda em luvas térmicas e massagem relaxante.</p>
+                        </div>
+                    </div>
+                    <a href="#" onclick="openModal(event, 'Spa Completo das Mãos')" class="w-full md:w-auto text-center bg-wine text-white px-8 py-3 rounded-full font-medium text-sm hover:bg-wine-dark transition-all whitespace-nowrap shadow-md">
+                        Incluir no pacote
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria Section -->
+    <section class="py-24 bg-nude-light" id="galeria">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 max-w-2xl mx-auto">
+                <h2 class="font-serif text-4xl lg:text-5xl text-dark mb-4">Galeria</h2>
+                <p class="text-dark/70 font-light text-lg italic">Um olhar para os detalhes que fazem cada design ser único.</p>
+                <div class="mt-6 flex justify-center">
+                    <a href="https://instagram.com" target="_blank" class="inline-flex items-center gap-2 text-wine font-medium hover:text-wine-light transition-colors pb-2 border-b border-wine/30 hover:border-wine-light">
+                        <i class="ph-bold ph-instagram-logo text-xl"></i>
+                        Ver mais no Instagram
+                    </a>
+                </div>
+            </div>
+
+            <!-- Grid de Cards Uniformes (Apenas Unhas) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Card 1 -->
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden group shadow-sm hover:shadow-lg transition-all duration-500 relative border border-white/50 bg-nude">
+                    <img src="https://i.pinimg.com/736x/17/a8/ee/17a8eecca4d8bd347510b6b33762adab.jpg" alt="Unhas com acabamento impecável" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+                <!-- Card 2 -->
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden group shadow-sm hover:shadow-lg transition-all duration-500 relative border border-white/50 bg-nude">
+                    <img src="https://i.pinimg.com/736x/e3/f9/21/e3f921963a3beccbcfa5ec7b491349f9.jpg" alt="Nail Art Delicada" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+                <!-- Card 3 -->
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden group shadow-sm hover:shadow-lg transition-all duration-500 relative border border-white/50 bg-nude">
+                    <img src="https://i.pinimg.com/1200x/fb/f6/7b/fbf67b44e086cb075a3c7558f7c91319.jpg" alt="Alongamento Elegante" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+                <!-- Card 4 -->
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden group shadow-sm hover:shadow-lg transition-all duration-500 relative border border-white/50 bg-nude">
+                    <img src="https://i.pinimg.com/1200x/e2/ad/6c/e2ad6c9f074cd2aef84183261d506d88.jpg" alt="Esmaltação em Gel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos Section (Movido para logo abaixo da galeria) -->
+    <section class="py-24 bg-offwhite overflow-hidden" id="depoimentos">
+        <div class="max-w-7xl mx-auto px-6 text-center mb-16">
+            <h2 class="font-serif text-4xl lg:text-5xl text-dark mb-4">O que dizem sobre a experiência</h2>
+            <p class="text-dark/70 font-light">A satisfação de quem confia no meu trabalho.</p>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-8">
+            <!-- Depoimento 1 -->
+            <div class="min-w-[300px] md:min-w-[400px] bg-white p-8 rounded-2xl shadow-sm border border-nude snap-center">
+                <div class="flex gap-1 text-gold mb-4">
+                    <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                </div>
+                <p class="text-dark/80 italic font-light leading-relaxed mb-6">"Além das unhas ficarem perfeitas, o atendimento é muito cuidadoso. Sempre saio me sentindo maravilhosa e as unhas duram intactas até a próxima manutenção!"</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-nude text-wine font-serif flex items-center justify-center rounded-full font-bold">C</div>
+                    <div>
+                        <p class="font-medium text-dark text-sm">Camila S.</p>
+                        <p class="text-xs text-dark/50">Alongamento em Gel</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Depoimento 2 -->
+            <div class="min-w-[300px] md:min-w-[400px] bg-white p-8 rounded-2xl shadow-sm border border-nude snap-center">
+                <div class="flex gap-1 text-gold mb-4">
+                    <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                </div>
+                <p class="text-dark/80 italic font-light leading-relaxed mb-6">"O acabamento é impecável. Ela entende exatamente o que eu quero, desde uma francesinha clássica até as nail arts mais difíceis."</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-nude text-wine font-serif flex items-center justify-center rounded-full font-bold">M</div>
+                    <div>
+                        <p class="font-medium text-dark text-sm">Mariana F.</p>
+                        <p class="text-xs text-dark/50">Nail Art Personalizada</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Depoimento 3 -->
+            <div class="min-w-[300px] md:min-w-[400px] bg-white p-8 rounded-2xl shadow-sm border border-nude snap-center">
+                <div class="flex gap-1 text-gold mb-4">
+                    <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                </div>
+                <p class="text-dark/80 italic font-light leading-relaxed mb-6">"Amei o cuidado nos detalhes. Foi a primeira vez que minhas unhas ficaram do jeito que imaginei e sem machucar as cutículas. Perfeição!"</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-nude text-wine font-serif flex items-center justify-center rounded-full font-bold">J</div>
+                    <div>
+                        <p class="font-medium text-dark text-sm">Juliana T.</p>
+                        <p class="text-xs text-dark/50">Banho de Gel</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dica de arrastar para mobile -->
+            <div class="w-8 shrink-0 md:hidden"></div>
+        </div>
+    </section>
+
+    <!-- Diferenciais & Processo -->
+    <section class="py-24 bg-nude">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16">
+            
+            <!-- Diferenciais -->
+            <div>
+                <h2 class="font-serif text-4xl text-dark mb-10">Por que escolher minha mesa de atendimento?</h2>
+                
+                <div class="space-y-8">
+                    <div class="flex gap-4">
+                        <div class="mt-1 w-10 h-10 rounded-full bg-offwhite flex items-center justify-center shrink-0 shadow-sm">
+                            <i class="ph-fill ph-star text-gold text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-xl font-medium text-dark mb-1">Acabamento Impecável</h4>
+                            <p class="text-dark/90 text-sm leading-relaxed">Foco total em simetria, naturalidade e nivelamento perfeito para garantir durabilidade sem aspecto grosseiro.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <div class="mt-1 w-10 h-10 rounded-full bg-offwhite flex items-center justify-center shrink-0 shadow-sm">
+                            <i class="ph-fill ph-shield-check text-gold text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-xl font-medium text-dark mb-1">Biossegurança e Higiene</h4>
+                            <p class="text-dark/90 text-sm leading-relaxed">Utilização de materiais descartáveis e alicates esterilizados em autoclave, garantindo sua segurança.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="mt-1 w-10 h-10 rounded-full bg-offwhite flex items-center justify-center shrink-0 shadow-sm">
+                            <i class="ph-fill ph-coffee text-gold text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-xl font-medium text-dark mb-1">Experiência Acolhedora</h4>
+                            <p class="text-dark/90 text-sm leading-relaxed">Um ambiente confortável, com um bom café, música relaxante e um atendimento atencioso que respeita seu momento.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Processo de Atendimento -->
+            <div class="bg-white p-10 rounded-3xl shadow-soft">
+                <h3 class="font-serif text-2xl text-dark mb-8 text-center">Como funciona?</h3>
+                
+                <div class="relative">
+                    <!-- Linha guia -->
+                    <div class="absolute left-6 top-6 bottom-6 w-px bg-nude"></div>
+
+                    <div class="space-y-8">
+                        <div class="flex gap-6 relative z-10">
+                            <div class="w-12 h-12 bg-nude text-wine rounded-full flex items-center justify-center font-serif text-xl font-bold border-4 border-white shrink-0">1</div>
+                            <div>
+                                <h4 class="font-medium text-dark mb-1">Escolha seu serviço</h4>
+                                <p class="text-dark text-sm">Veja as opções disponíveis ou me chame para ajudá-la a decidir.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6 relative z-10">
+                            <div class="w-12 h-12 bg-nude text-wine rounded-full flex items-center justify-center font-serif text-xl font-bold border-4 border-white shrink-0">2</div>
+                            <div>
+                                <h4 class="font-medium text-dark mb-1">Envie sua inspiração</h4>
+                                <p class="text-dark text-sm">Compartilhe referências de cores, formatos ou nail arts que você ama.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6 relative z-10">
+                            <div class="w-12 h-12 bg-wine text-white rounded-full flex items-center justify-center font-serif text-xl font-bold border-4 border-white shrink-0 shadow-md">3</div>
+                            <div>
+                                <h4 class="font-medium text-dark mb-1">Agende seu horário</h4>
+                                <p class="text-dark text-sm">Confirme dia e horário pelo WhatsApp de forma rápida e prática.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 bg-nude-light border-t border-nude" id="faq">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="font-serif text-3xl md:text-4xl text-dark mb-10 text-center">Dúvidas Frequentes</h2>
+            
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white border border-nude rounded-2xl overflow-hidden faq-item">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none faq-btn">
+                        <span class="font-medium text-dark pr-4">Quanto tempo dura o alongamento?</span>
+                        <i class="ph-bold ph-caret-down text-wine transition-transform duration-300 faq-icon"></i>
+                    </button>
+                    <div class="px-6 pb-5 hidden faq-content text-dark/90 text-sm leading-relaxed">
+                        A durabilidade do alongamento varia conforme os cuidados diários de cada cliente e o crescimento natural da unha, mas a manutenção costuma ser indicada a cada 15 a 25 dias para manter a estrutura segura e bonita.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-white border border-nude rounded-2xl overflow-hidden faq-item">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none faq-btn">
+                        <span class="font-medium text-dark pr-4">Preciso levar uma inspiração?</span>
+                        <i class="ph-bold ph-caret-down text-wine transition-transform duration-300 faq-icon"></i>
+                    </button>
+                    <div class="px-6 pb-5 hidden faq-content text-dark/90 text-sm leading-relaxed">
+                        Não é obrigatório! Mas referências de cores, formatos ou estilos ajudam bastante a entender seu gosto e criar um design mais alinhado à sua expectativa. Podemos decidir juntas no dia também.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white border border-nude rounded-2xl overflow-hidden faq-item">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none faq-btn">
+                        <span class="font-medium text-dark pr-4">Você atende unhas roídas?</span>
+                        <i class="ph-bold ph-caret-down text-wine transition-transform duration-300 faq-icon"></i>
+                    </button>
+                    <div class="px-6 pb-5 hidden faq-content text-dark/90 text-sm leading-relaxed">
+                        Sim! Unhas roídas (onicofagia) podem receber alongamento na maioria dos casos, ajudando inclusive na recuperação do hábito. Fazemos uma avaliação da saúde da unha natural no primeiro atendimento para definir a melhor técnica.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="bg-white border border-nude rounded-2xl overflow-hidden faq-item">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none faq-btn">
+                        <span class="font-medium text-dark pr-4">Quais formas de pagamento você aceita?</span>
+                        <i class="ph-bold ph-caret-down text-wine transition-transform duration-300 faq-icon"></i>
+                    </button>
+                    <div class="px-6 pb-5 hidden faq-content text-dark/90 text-sm leading-relaxed">
+                        Aceito pagamentos via PIX, dinheiro em espécie, e cartões de crédito e débito.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chamada Final -->
+    <section class="py-24 bg-wine text-white text-center px-6 relative overflow-hidden">
+        <!-- Decorational elements -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white to-transparent mix-blend-overlay"></div>
+        
+        <div class="max-w-3xl mx-auto relative z-10">
+            <h2 class="font-serif text-4xl md:text-5xl mb-6 leading-tight">
+                Pronta para transformar suas unhas em uma assinatura de estilo?
+            </h2>
+            <p class="text-white/80 font-light text-lg mb-10 max-w-xl mx-auto">
+                Escolha seu design, agende seu horário e viva uma experiência feita para realçar sua beleza nos mínimos detalhes.
+            </p>
+            <a href="#" onclick="openModal(event)" 
+               class="inline-flex items-center gap-3 bg-white text-wine px-10 py-5 rounded-full font-bold text-lg hover:bg-wine-dark hover:text-white transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-1 duration-300">
+                <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+                Agendar pelo WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-nude py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+            
+            <!-- Brand -->
+            <div>
+                <a href="#" class="font-serif text-2xl font-semibold tracking-wide text-white flex items-center gap-2 mb-4">
+                    <i class="ph-light ph-sparkle text-gold"></i>
+                    Studio Nail
+                </a>
+                <p class="text-nude/60 text-sm font-light max-w-xs">
+                    Arte, cuidado e personalidade em cada detalhe. Design autoral para mãos que contam histórias.
+                </p>
+            </div>
+
+            <!-- Links -->
+            <div class="flex flex-col gap-3">
+                <h4 class="text-white font-medium uppercase tracking-widest text-sm mb-2">Navegação</h4>
+                <a href="#inicio" class="text-nude/60 hover:text-white transition-colors text-sm w-fit">Início</a>
+                <a href="#sobre" class="text-nude/60 hover:text-white transition-colors text-sm w-fit">Sobre a Profissional</a>
+                <a href="#servicos" class="text-nude/60 hover:text-white transition-colors text-sm w-fit">Serviços</a>
+                <a href="#galeria" class="text-nude/60 hover:text-white transition-colors text-sm w-fit">Galeria</a>
+            </div>
+
+            <!-- Contato -->
+            <div class="flex flex-col gap-4">
+                <h4 class="text-white font-medium uppercase tracking-widest text-sm mb-2">Contato</h4>
+                <div class="flex items-start gap-3 text-nude/60 text-sm">
+                    <i class="ph-light ph-map-pin text-xl shrink-0"></i>
+                    <span>Centro - Lajeado, RS<br>(Atendimento com hora marcada)</span>
+                </div>
+                <div class="flex gap-4 mt-2">
+                    <a href="https://instagram.com" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-wine transition-colors">
+                        <i class="ph-fill ph-instagram-logo text-xl"></i>
+                    </a>
+                    <a href="https://wa.me/5511999999999" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-wine transition-colors">
+                        <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mapa -->
+            <div class="flex flex-col gap-4">
+                <h4 class="text-white font-medium uppercase tracking-widest text-sm mb-2">Localização</h4>
+                <div class="w-full h-32 rounded-lg overflow-hidden border border-white/10 opacity-80 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 shadow-inner">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3464.2000216515597!2d-51.9678125!3d-29.4601119!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x951c887de8e9ab7d%3A0xe2128eeb2de0d4eb!2sLajeado%2C%20RS!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 mt-12 pt-6 border-t border-white/10 text-center text-nude/40 text-xs flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 Studio Nail. Todos os direitos reservados.</p>
+            <p>Design para Nail Designers.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5511999999999?text=Oii!%20%E2%9C%A8%20Vi%20seu%20site%20e%20fiquei%20apaixonada%20pelo%20seu%20trabalho.%20Queria%20saber%20mais%20sobre%20os%20hor%C3%A1rios!" target="_blank" 
+       class="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform z-50 flex items-center justify-center"
+       aria-label="Fale conosco no WhatsApp">
+        <i class="ph-fill ph-whatsapp-logo text-3xl"></i>
+    </a>
+
+    <!-- Booking Modal (Formulário Elegante) -->
+    <div id="booking-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-dark/80 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div class="bg-offwhite w-full max-w-md rounded-3xl p-8 relative shadow-2xl transform scale-95 transition-transform duration-300" id="booking-modal-content">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-dark/50 hover:text-wine transition-colors focus:outline-none">
+                <i class="ph-bold ph-x text-2xl"></i>
+            </button>
+            
+            <h3 class="font-serif text-3xl text-dark mb-2">Seu Momento ✨</h3>
+            <p class="text-dark/70 text-sm mb-6">Preencha rapidamente para eu já saber como te ajudar quando falarmos no WhatsApp!</p>
+            
+            <form id="whatsapp-form" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-medium uppercase tracking-widest text-dark/70 mb-1">Como posso te chamar?</label>
+                    <input type="text" id="client-name" required class="w-full border-b border-nude bg-transparent px-0 py-2 text-dark placeholder-dark/30 focus:outline-none focus:border-wine transition-colors" placeholder="Seu nome lindo">
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-medium uppercase tracking-widest text-dark/70 mb-1">O que vamos fazer?</label>
+                    <div class="relative">
+                        <select id="client-service" class="w-full border-b border-nude bg-transparent px-0 py-2 text-dark focus:outline-none focus:border-wine transition-colors appearance-none cursor-pointer">
+                            <option value="Nail Art Personalizada">Nail Art Personalizada</option>
+                            <option value="Alongamento em Gel">Alongamento em Gel</option>
+                            <option value="Banho de Gel">Banho de Gel</option>
+                            <option value="Esmaltação em Gel">Esmaltação em Gel</option>
+                            <option value="Spa Completo das Mãos">Spa Completo das Mãos</option>
+                            <option value="Ainda não sei, quero ajuda!">Ainda não sei, quero ajuda!</option>
+                        </select>
+                        <i class="ph-bold ph-caret-down absolute right-2 top-3 text-wine pointer-events-none"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-wine text-white py-4 rounded-xl font-medium text-sm hover:bg-wine-dark transition-all mt-6 flex items-center justify-center gap-2 shadow-lg">
+                    <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                    Enviar no WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const links = document.querySelectorAll('.mobile-link');
+            const icon = btn.querySelector('i');
+
+            function toggleMenu() {
+                menu.classList.toggle('hidden');
+                menu.classList.toggle('flex');
+                if (menu.classList.contains('hidden')) {
+                    icon.classList.remove('ph-x');
+                    icon.classList.add('ph-list');
+                } else {
+                    icon.classList.remove('ph-list');
+                    icon.classList.add('ph-x');
+                }
+            }
+
+            btn.addEventListener('click', toggleMenu);
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!menu.classList.contains('hidden')) {
+                        toggleMenu();
+                    }
+                });
+            });
+
+            // Navbar Scroll Effect (Muda a cor de fundo ao rolar)
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-offwhite/90', 'backdrop-blur-md', 'shadow-sm');
+                    navbar.classList.remove('py-4');
+                    navbar.classList.add('py-2');
+                } else {
+                    navbar.classList.remove('bg-offwhite/90', 'backdrop-blur-md', 'shadow-sm', 'py-2');
+                    navbar.classList.add('py-4');
+                }
+            });
+
+            // FAQ Accordion Logic
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const btn = item.querySelector('.faq-btn');
+                const content = item.querySelector('.faq-content');
+                const icon = item.querySelector('.faq-icon');
+
+                btn.addEventListener('click', () => {
+                    // Close all others
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.querySelector('.faq-content').classList.add('hidden');
+                            otherItem.querySelector('.faq-icon').classList.remove('rotate-180');
+                        }
+                    });
+
+                    // Toggle current
+                    content.classList.toggle('hidden');
+                    icon.classList.toggle('rotate-180');
+                });
+            });
+        });
+
+        // Lógica do Modal de Agendamento
+        const modal = document.getElementById('booking-modal');
+        const modalContent = document.getElementById('booking-modal-content');
+        
+        function openModal(e, service = '') {
+            if (e) e.preventDefault();
+            
+            // Pré-selecionar o serviço se vier de um botão específico
+            if (service) {
+                const select = document.getElementById('client-service');
+                for(let i=0; i<select.options.length; i++) {
+                    if(select.options[i].value === service) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+            } else {
+                document.getElementById('client-service').selectedIndex = 5; // Default: Quero ajuda
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Gatilho para animação
+            void modal.offsetWidth;
+            
+            modal.classList.remove('opacity-0');
+            modalContent.classList.remove('scale-95');
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        // Fechar ao clicar fora
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Gerar Mensagem e Enviar
+        document.getElementById('whatsapp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('client-name').value;
+            const service = document.getElementById('client-service').value;
+            
+            const msg = `Oii! ✨ Acompanhei seu trabalho pelo site e fiquei encantada. Gostaria de agendar meu momento! 🌸\n\n*Meu nome:* ${name}\n*Gostaria de fazer:* ${service}\n\nComo estão os horários para essa semana?`;
+            
+            const encodedMsg = encodeURIComponent(msg);
+            window.open(`https://wa.me/5511999999999?text=${encodedMsg}`, '_blank');
+            closeModal();
+        });
+    </script>
+</body>
+</html>
